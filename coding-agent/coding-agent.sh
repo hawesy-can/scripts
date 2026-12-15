@@ -447,6 +447,7 @@ function run_opencode() (
       --argjson context "${agent_context:-null}" \
       --argjson zdr_body "$(zdr_request_body)" \
       '{"$schema": "https://opencode.ai/config.json",
+        instructions: [ "~/.config/opencode/basic-instructions.md" ],
         model: ("openrouter/" + $model),
         providers: {
           openrouter: (
@@ -462,6 +463,7 @@ function run_opencode() (
       --arg model "$agent_anthropic_model" \
       --argjson context "${agent_context:-null}" \
       '{"$schema": "https://opencode.ai/config.json",
+        instructions: [ "~/.config/opencode/basic-instructions.md" ],
         model: ("gateway/" + $model),
         providers: {
           gateway: {

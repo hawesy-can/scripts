@@ -1,0 +1,5 @@
+include_check "CODING_AGENT_SHINC"
+
+mkdir -p "$HOME/bin"
+make_link "$HOME/bin" "coding-agent/coding-agent.sh"
+

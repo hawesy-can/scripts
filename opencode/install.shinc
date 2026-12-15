@@ -1,0 +1,12 @@
+include_check "OPENCODE_SHINC"
+
+OC_DIR="$HOME/.config/opencode"
+OC_AGENT_DIR="$OC_DIR/agents"
+OC_SKILLS_DIR="$OC_DIR/skills"
+
+mkdir -p "$OC_DIR"
+mkdir -p "$OC_AGENT_DIR"
+mkdir -p "$OC_SKILLS_DIR"
+
+make_link "$OC_DIR" "opencode/basic-instructions.md"
+
