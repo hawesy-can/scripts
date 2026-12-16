@@ -459,8 +459,20 @@ function run_opencode() (
 
     export OPENROUTER_API_KEY="${agent_anthropic_auth_token}"
   else
+    # Some models (e.g. the GPT family on copilot-api) are only served by
+    # the /responses endpoint and are rejected by /chat/completions. The
+    # catalog's supported_endpoints says which; providers that do not
+    # report it keep the default chat package.
+    local model_package
+    model_package=$(jq -r --arg model_id "${agent_anthropic_model}" \
+      '.data[] | select(.id == $model_id) | .supported_endpoints // empty |
+       if (index("/chat/completions") == null and index("/responses") != null)
+       then "@opencode/ai/providers/openai-compatible/responses" else empty end' \
+      <<<"${agent_usable_catalog_json}") || return 1
+
     jq -n \
       --arg model "$agent_anthropic_model" \
+      --arg model_package "${model_package}" \
       --argjson context "${agent_context:-null}" \
       '{"$schema": "https://opencode.ai/config.json",
         instructions: [ "~/.config/opencode/basic-instructions.md" ],
@@ -472,6 +484,7 @@ function run_opencode() (
             package: "@opencode/ai/providers/openai-compatible",
             settings: {baseURL: "{env:OPENAI_BASE_URL}"},
             models: {($model): ({name: $model} +
+              (if $model_package == "" then {} else {package: $model_package} end) +
               (if $context == null then {} else {limit: {context: $context}} end))}
           }
         }}' > "$config_file" || return 1
