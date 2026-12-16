@@ -32,7 +32,7 @@ not report tool support, so no filtering happens for them.
 
 Install any copilot-api wrapper for copilot and it will give you a local
 openai-compatible port. The default is 4141 but can be overridden with the
---port option. Defaults to gpt-6-luna.
+--port option. Defaults to mai-code-2-flash.
 
 ## Lemonade
 

@@ -645,7 +645,7 @@ case "${agent_provider}" in
 
     agent_anthropic_base_url="http://${agent_host}:${agent_port}"
     agent_anthropic_auth_token="copilot"
-    agent_anthropic_model="${agent_model:-gpt-6-luna}"
+    agent_anthropic_model="${agent_model:-mai-code-2-flash}"
     provider_tools_filter='select(.capabilities.supports.tool_calls == true)'
     ;;
   "lemonade")
@@ -676,7 +676,7 @@ case "${agent_provider}" in
     # "Claude Code Key" on openrouter.ai - silicon-alliances workspace $50/month
     agent_anthropic_base_url="https://openrouter.ai/api"
     agent_anthropic_auth_token="${OPENROUTER_AUTH_TOKEN}"
-    agent_anthropic_model="${agent_model:-openai/gpt-6-luna}"
+    agent_anthropic_model="${agent_model:-z-ai/glm-5.3-flash}"
 
     # The authenticated /v1/models/user listing only contains the models
     # this key is permitted to use. Context comes straight from the model
